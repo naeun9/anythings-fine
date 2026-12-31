@@ -373,24 +373,23 @@ function Sent({ room, name, late, again }: { room: Room; name?: string; late: bo
   const open = !room.closed;
   // 이 방을 만든 사람에게는 "나도"라고 하지 않는다.
   const [host] = useState(() => !!myHostKey(room.id));
+  const link = open && !host;
   return (
     <main className="screen min-h-[max(100svh,600px)]! text-center">
       <RoomHead name={room.name} area={room.area} />
-      <div className="stage pt-[62px]!">
+      {/* 버튼 위에 한 줄이 더 있으면 위쪽도 그만큼 비워 투표함 자리를 다른 화면과 맞춘다 */}
+      <div className={`stage ${link ? "pt-20!" : ""}`}>
       <BallotBox people={room.people} answered={room.answered} slip={name} burst={isDone(room)} />
       <h1 className={`title ${name ? "rise-in" : ""}`} style={wait(2360, 504)}>{isDone(room) ? "다 모였다!" : open ? "접수 완료!" : "마감!"}</h1>
       <p className={`mt-2.5 text-[17px] leading-normal ${name ? "rise-in" : ""}`} style={wait(2490, 504)}>{late && <>방금 쓴 답은 들어가지 못했어요<br /></>}{!open && !room.answered ? "답한 사람이 없어요" : `${room.people}명 중 ${room.answered}명 답함`}</p>
       </div>
-      {!open ? (room.answered ? <div className="h-12" /> : <Link href="/new" className="button quiet small">{host ? "새 방 만들기" : "나도 방 만들기"}</Link>) : (
+      {link && <div className="h-11 text-sm leading-[36px]"><Link href="/new" className="inline-block px-4 underline decoration-2 underline-offset-4">나도 방 만들기</Link></div>}
+      {!open ? (room.answered ? <div className="h-[54px]" /> : <Link href="/new" className="button quiet">{host ? "새 방 만들기" : "나도 방 만들기"}</Link>) : (
         <div className="flex gap-2">
-          <button type="button" className="button quiet small w-[84px] text-[15px]!" onClick={again}>다시 적기</button>
-          <ShareButton id={room.id} title={`${room.name}, 되는 시간 알려줘`} text={left === 1 ? "마지막 1명에게 공유하기" : `남은 ${left}명에게 공유하기`} className="button small flex-1" />
+          <button type="button" className="button quiet w-[96px] text-[16px]!" onClick={again}>다시 적기</button>
+          <ShareButton id={room.id} title={`${room.name} · 이번엔 진짜 만나자`} text={left === 1 ? "마지막 1명에게 공유하기" : `남은 ${left}명에게 공유하기`} className="button flex-1 text-[min(17px,4.4vw)]! whitespace-nowrap" />
         </div>
       )}
-      {/* 방장이거나 버튼이 하나뿐인 화면에서도 투표함 자리가 같게 높이는 남겨둔다 */}
-      <div className="-mb-3 h-11 text-sm leading-[44px]">
-        {open && !host && <Link href="/new" className="inline-block px-4 underline decoration-2 underline-offset-4">나도 방 만들기</Link>}
-      </div>
     </main>
   );
 }

@@ -23,7 +23,7 @@ async function Loaded({ params }: Props) {
       </div>
       <div className="flex gap-2">
         <Link href={`/r/${room.id}#time`} className="button quiet w-[118px] text-[17px]!">나도 답하기</Link>
-        <ShareButton id={room.id} title={`${room.name}, 되는 시간 알려줘`} text="링크 공유하기" className="button flex-1" />
+        <ShareButton id={room.id} title={`${room.name} · 이번엔 진짜 만나자`} text="링크 공유하기" className="button flex-1" />
       </div>
     </main>
   );

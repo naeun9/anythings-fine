@@ -8,8 +8,8 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const room = await loadRoom((await params).id);
-  const title = room ? `${room.name} · 아무거나` : "아무거나";
-  const description = "되는 시간만 칠해주세요. 날짜와 식당은 알아서 정해드려요";
+  const title = room ? `${room.name} · 이번엔 진짜 만나자` : "아무거나";
+  const description = "나랑 놀자";
   return { title, description, openGraph: { title, description, images: ["/opengraph-image.png"] }, robots: { index: false, follow: false } };
 }
 

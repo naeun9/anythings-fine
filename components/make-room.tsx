@@ -18,10 +18,10 @@ const Icon = ({ d }: { d: string }) => (
 function Select<T extends string | number>({ label, value, options, onPick }: { label: string; value: T; options: { value: T; text: string }[]; onPick: (v: T) => void }) {
   return (
     <div className="relative">
-      <select aria-label={label} value={value} onChange={(e) => onPick(options[e.target.selectedIndex].value)} className="field h-12 appearance-none pr-[30px]! font-extrabold tabular-nums">
+      <select aria-label={label} value={value} onChange={(e) => onPick(options[e.target.selectedIndex].value)} className="field h-11 appearance-none pr-[30px]! text-[16px]! font-extrabold tabular-nums">
         {options.map((o) => <option key={o.value} value={o.value}>{o.text}</option>)}
       </select>
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" className="pointer-events-none absolute top-[17px] right-[14px]">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" className="pointer-events-none absolute top-[15px] right-[14px]">
         <path d="M2.5 5L7 9.5L11.5 5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
@@ -134,27 +134,27 @@ function When({ plan, set, back }: { plan: Plan; set: (p: Partial<Plan>) => void
   };
 
   return (
-    <main className="screen min-h-[max(100svh,660px)]!">
+    <main className="screen min-h-[max(100svh,640px)]!">
       <span className="logo">아무거나</span>
-      <div className="my-auto flex flex-col gap-7 py-5">
+      <div className="my-auto flex flex-col gap-[26px] py-5">
         <div className="flex flex-col gap-3">
           <Label text="날짜 후보" alert={state === "none" || state === "full"} hint={state === "none" ? "날짜를 골라주세요" : state === "full" ? "5일까지만 가능" : days.length ? `${days.length}일 고름` : "5일까지"} />
           <div className="rounded-lg bg-paper px-1.5 pb-1.5">
-            <div className="flex h-[42px] items-center justify-between">
-              <button type="button" aria-label="이전 달" disabled={page <= thisMonth} onClick={() => setPage(turn(-1))} className="size-11 disabled:opacity-25"><Icon d="M15 5L8 12L15 19" /></button>
-              <span aria-live="polite" className="text-[17px] font-extrabold">{page.slice(0, 4)}년 {month(page)}월</span>
-              <button type="button" aria-label="다음 달" disabled={page >= lastMonth} onClick={() => setPage(turn(1))} className="size-11 disabled:opacity-25"><Icon d="M9 5L16 12L9 19" /></button>
+            <div className="flex h-10 items-center justify-between">
+              <button type="button" aria-label="이전 달" disabled={page <= thisMonth} onClick={() => setPage(turn(-1))} className="h-10 w-11 disabled:opacity-25"><Icon d="M15 5L8 12L15 19" /></button>
+              <span aria-live="polite" className="text-[16px] font-extrabold">{page.slice(0, 4)}년 {month(page)}월</span>
+              <button type="button" aria-label="다음 달" disabled={page >= lastMonth} onClick={() => setPage(turn(1))} className="h-10 w-11 disabled:opacity-25"><Icon d="M9 5L16 12L9 19" /></button>
             </div>
-            <div aria-hidden="true" className="grid grid-cols-7 text-center text-sm leading-5 text-[#5F5A48]">{WEEK.map((w) => <span key={w}>{w}</span>)}</div>
+            <div aria-hidden="true" className="grid grid-cols-7 text-center text-[13px] leading-[18px] text-[#5F5A48]">{WEEK.map((w) => <span key={w}>{w}</span>)}</div>
             <div className="grid grid-cols-7">
               {Array.from({ length: rows * 7 }, (_, k) => {
                 const n = k - lead + 1;
-                const height = 180 / rows;
+                const height = 168 / rows;
                 if (n < 1 || n > size) return <span key={k} style={{ height }} />;
                 const iso = addDays(page, n - 1);
                 const on = days.includes(iso);
                 return (
-                  <button key={k} type="button" aria-pressed={on} aria-label={`${month(iso)}월 ${n}일 ${WEEK[k % 7]}요일`} disabled={iso <= now.day} onClick={() => pick(iso)} style={{ height }} className={`relative text-[17px] font-extrabold tabular-nums disabled:text-[#C9BC8E] ${on ? "" : "text-soft"}`}>
+                  <button key={k} type="button" aria-pressed={on} aria-label={`${month(iso)}월 ${n}일 ${WEEK[k % 7]}요일`} disabled={iso <= now.day} onClick={() => pick(iso)} style={{ height }} className={`relative text-[16px] font-extrabold tabular-nums disabled:text-[#C9BC8E] ${on ? "" : "text-soft"}`}>
                     {n}{on && <Circle on="day" />}
                   </button>
                 );
@@ -164,7 +164,7 @@ function When({ plan, set, back }: { plan: Plan; set: (p: Partial<Plan>) => void
         </div>
         <div className="flex flex-col gap-3">
           <Label text="약속 시간" />
-          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] items-center gap-2.5 text-[17px]">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] items-center gap-2.5 text-[16px]">
             <Select label="시작 시간" value={plan.from} options={range(OPEN, CLOSE - 1).map((h) => ({ value: h, text: `${h}시` }))} onPick={(from) => set({ from, to: Math.max(plan.to, from + 1) })} />
             <span aria-hidden="true">~</span>
             <Select label="끝 시간" value={plan.to} options={range(plan.from + 1, CLOSE).map((h) => ({ value: h, text: `${h}시` }))} onPick={(to) => set({ to })} />

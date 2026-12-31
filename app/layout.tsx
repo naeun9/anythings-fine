@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: "아무거나",
   description: "친구들한테 공유하면 날짜부터 식당, 카페까지 한 번에 정해드려요",
+  openGraph: { title: "아무거나 · 이번엔 진짜 만나자", description: "약속 잡기", images: ["/opengraph-image.png"] },
 };
 
 export const viewport: Viewport = { themeColor: "#FFE691" };
