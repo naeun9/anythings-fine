@@ -109,11 +109,11 @@ async function copy(text: string) {
 }
 
 /** 휴대폰에서는 공유 창을, 공유 창이 없으면 링크를 복사한다. */
-export function ShareButton({ id, title, text, className, done, onShared }: { id: string; title: string; text: string; className: string; done?: boolean; onShared?: () => void }) {
+export function ShareButton({ id, title, text, className, path = "", onShared }: { id: string; title: string; text: string; className: string; path?: string; onShared?: () => void }) {
   // 누른 횟수. 0이면 아직 복사하지 않은 상태
   const [copied, setCopied] = useState(0);
   const share = async () => {
-    const url = `${window.location.origin}/r/${id}${done ? "/done" : ""}`;
+    const url = `${window.location.origin}/r/${id}${path}`;
     const data = { title, url };
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       try {

@@ -158,7 +158,7 @@ function Card({ room, update, animate }: { room: Settled; update: (room: Room) =
       </Stage>
       <div className="card-foot absolute inset-x-6 bottom-11 flex gap-2">
         <Link href="/new" className="button quiet w-[118px] text-[17px]!">{hostKey ? "새 방 만들기" : "나도 만들기"}</Link>
-        <ShareButton id={room.id} done title={`${room.name} · 약속 정해졌다!`} text={known ? "공유하기" : "다 정해졌다고 알리기"} onShared={() => { told.add(room.id); setKnown(true); }} className="button flex-1 text-[min(19px,4.7vw)]! whitespace-nowrap" />
+        <ShareButton id={room.id} path="/done" title={`${room.name} · 약속 정해졌다!`} text={known ? "공유하기" : "다 정해졌다고 알리기"} onShared={() => { told.add(room.id); setKnown(true); }} className="button flex-1 text-[min(19px,4.7vw)]! whitespace-nowrap" />
       </div>
       <p className="card-foot absolute inset-x-0 bottom-[14px] text-center text-sm leading-5">
         출처 <a href={source ? `https://www.genrank.com/ko-kr/q/${source}` : "https://www.genrank.com/ko-kr"} target="_blank" rel="noopener">GenRank.com</a>

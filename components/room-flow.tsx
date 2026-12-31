@@ -376,19 +376,19 @@ function Sent({ room, name, late, again }: { room: Room; name?: string; late: bo
   return (
     <main className="screen min-h-[max(100svh,600px)]! text-center">
       <RoomHead name={room.name} area={room.area} />
-      {/* 버튼 위에 한 줄이 더 있으면 위쪽도 그만큼 비워 투표함 자리를 다른 화면과 맞춘다 */}
-      <div className={`stage ${open ? "pt-20!" : ""}`}>
+      <div className="stage">
       <BallotBox people={room.people} answered={room.answered} slip={name} burst={isDone(room)} />
       <h1 className={`title ${name ? "rise-in" : ""}`} style={wait(2360, 504)}>{isDone(room) ? "다 모였다!" : open ? "접수 완료!" : "마감!"}</h1>
       <p className={`mt-2.5 text-[17px] leading-normal ${name ? "rise-in" : ""}`} style={wait(2490, 504)}>{late && <>방금 쓴 답은 들어가지 못했어요<br /></>}{!open && !room.answered ? "답한 사람이 없어요" : `${room.people}명 중 ${room.answered}명 답함`}</p>
       </div>
-      {open && <div className="h-11 text-sm leading-[36px]"><Link href="/new" className="inline-block px-4 underline decoration-2 underline-offset-4">{host ? "새로운 방 만들기" : "나도 방 만들기"}</Link></div>}
       {!open ? (room.answered ? <div className="h-[54px]" /> : <Link href="/new" className="button quiet">{host ? "새로운 방 만들기" : "나도 방 만들기"}</Link>) : (
         <div className="flex gap-2">
           <button type="button" className="button quiet w-[96px] text-[16px]!" onClick={again}>다시 적기</button>
-          <ShareButton id={room.id} title={`${room.name} · 이번엔 진짜 만나자`} text={left === 1 ? "마지막 1명에게 공유하기" : `남은 ${left}명에게 공유하기`} className="button flex-1 text-[min(17px,4.4vw)]! whitespace-nowrap" />
+          <ShareButton id={room.id} path={`/left/${left}`} title={`${room.name} · 이번엔 진짜 만나자`} text={left === 1 ? "마지막 1명에게 공유하기" : `남은 ${left}명에게 공유하기`} className="button flex-1 text-[min(17px,4.4vw)]! whitespace-nowrap" />
         </div>
       )}
+      {/* 버튼 자리가 다른 화면과 같도록, 화면 아래 여백 안에 놓는다 */}
+      {open && <Link href="/new" className="absolute bottom-0 left-1/2 h-8 -translate-x-1/2 px-6 text-sm leading-8 whitespace-nowrap underline decoration-2 underline-offset-4">{host ? "새로운 방 만들기" : "나도 방 만들기"}</Link>}
     </main>
   );
 }
