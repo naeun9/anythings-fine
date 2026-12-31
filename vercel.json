@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "hnd1"
+  ],
+  "crons": [
+    {
+      "path": "/api/ping",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/ping",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/ping",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/ping",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/ping",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/ping",
+      "schedule": "0 20 * * *"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+/* 봉투와 확정 카드 */
+@keyframes env-fall{0%{transform:none;animation-timing-function:cubic-bezier(.25,.5,.5,1)}28%{transform:translate(-14px,-30px) rotate(-18deg);animation-timing-function:cubic-bezier(.5,0,.8,.6)}100%{transform:translate(-70px,540px) rotate(-100deg)}}
+@keyframes env-float{0%,100%{transform:none}50%{transform:translateY(-9px)}}
+@keyframes env-foldb{0%{transform:translateX(38px)}58%{transform:translateX(14px)}100%{transform:translateX(25px)}}
+@keyframes env-foldl{0%{transform:translateX(38px)}58%{transform:translateX(14px)}100%{transform:translateX(25px)}}
+@keyframes env-foldr{0%{transform:translateX(-38px)}58%{transform:translateX(-14px)}100%{transform:translateX(-25px)}}
+@keyframes env-insert{from{transform:none}to{transform:translateY(110px)}}
+@keyframes env-pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes env-ripple{0%,70%{opacity:0;transform:scale(.9)}74%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+@keyframes env-shade{0%,100%{transform:none}50%{transform:scaleX(.88)}}
+@keyframes env-show{from{opacity:0}to{opacity:1}}
+@keyframes env-slide{from{transform:translateY(600px)}to{transform:none}}
+@keyframes env-squish{0%,100%{transform:none}35%{transform:scale(1.05,.92)}70%{transform:scale(.985,1.03)}}
+@keyframes env-stamp{from{opacity:0;transform:scale(2.6)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes env-tap{0%,55%,100%{transform:none}70%{transform:translate(-7px,-9px)}80%{transform:translate(-7px,-9px)}}
+@keyframes env-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes env-move{0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.45,1)}26.316%{transform:translateY(174px) scale(1.42);animation-timing-function:cubic-bezier(.42,.05,.3,1)}100%{transform:translateY(690px) scale(1.42)}}
+/* 봉투는 칸째로 움직인다. svg 안에서 움직이면 아이폰에 자국이 남는다 */
+.envelope-move{transform-origin:255px 502px;will-change:transform;animation:env-move 2850ms linear 620ms both}
+@keyframes card-rise{from{transform:translateY(628px)}to{transform:none}}
+@keyframes card-stepa{0%,50%,100%{transform:none}25%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes card-stepb{0%,50%,100%{transform:none}25%{transform:translateY(-3px) rotate(2.2deg)}75%{transform:translateY(-3px) rotate(-2.2deg)}}
+@keyframes card-breathe{0%,100%{transform:none}50%{transform:scale(1.018,.975)}}
+@keyframes card-hand{0%,50%,100%{transform:none}25%,75%{transform:translateY(-3px) scaleY(.6)}}
+@keyframes card-blink{0%,93%,100%{transform:none}95.5%,97%{transform:scaleY(.34)}}
+@keyframes card-steam{0%{opacity:0;transform:translateY(12px) skewX(12deg)}28%{opacity:1}50%{transform:translateY(0) skewX(-12deg)}72%{opacity:1}100%{opacity:0;transform:translateY(-14px) skewX(12deg)}}
+@keyframes card-lid{0%,30%,100%{transform:none}11%{transform:translateY(-7px) rotate(4deg)}17%{transform:translateY(-8px) rotate(4.6deg)}}
+@keyframes card-puff{0%,6%{opacity:0;transform:translate(10px,14px)}15%{opacity:1}24%{opacity:1}36%,100%{opacity:0;transform:translate(-4px,-14px)}}
+.card-art .who{animation:card-stepa 1000ms ease-in-out 3150ms 2,card-breathe 3000ms ease-in-out 5300ms infinite}
+.card-art .wa{transform-origin:104px 377px}.card-art .wb{transform-origin:259px 377px;animation-name:card-stepb,card-breathe;animation-delay:3150ms,5900ms}
+.card-art .hand{transform-origin:199px 300px;animation:card-hand 1000ms ease-in-out 3150ms 2}
+.card-art .eye{transform-box:fill-box;transform-origin:50% 50%;animation:card-blink 4200ms linear 3400ms infinite}.card-art .wb .eye{animation-delay:4700ms}
+.card-art .steam{animation:card-steam 2600ms ease-in-out infinite}.card-art .s2{animation-delay:-1300ms}
+.card-art .lid{transform-origin:258px 0;animation:card-lid 6400ms ease-in-out 6000ms infinite}
+.card-art .puff{animation:card-puff 6400ms ease-in-out 6000ms infinite}
+
+.envelope-art{position:absolute;left:-60px;top:-200px;width:510px;height:1500px;pointer-events:none}
+.sealed-word,.sealed-ask{position:absolute;left:0;right:0;text-align:center}
+.sealed-word{top:84px;font-size:80px;line-height:88px;opacity:0;animation:env-pop 456ms cubic-bezier(.23,1,.32,1) 120ms both,sealed-out 288ms ease-in 3060ms forwards}
+.sealed-ask{top:214px;font-size:33px;line-height:46px;animation:env-up 504ms cubic-bezier(.23,1,.32,1) 3420ms both}
+@keyframes sealed-out{to{opacity:0;transform:translateY(-10px)}}
+
+.card-art{position:absolute;left:0;top:0;width:334px;height:540px}
+.card-rise{position:absolute;left:24px;top:22px;width:342px;height:548px;perspective:2600px;letter-spacing:-.02em}
+.card-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1100ms cubic-bezier(.5,0,.3,1)}
+.card-face{position:absolute;inset:0;border:4px solid #1c1a14;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-chip{position:absolute;bottom:16px;height:34px;border:2px solid #1c1a14;border-radius:17px;font-weight:800;font-size:14px;line-height:30px;white-space:nowrap}
+.card-chip::after{content:"";position:absolute;inset:-8px -4px}
+.receipt{position:absolute;left:15px;top:16px;width:304px;height:496px;padding:14px 18px;background:#fffbeb}
+.receipt hr{border:0;border-top:3px dashed #1c1a14;margin:9px 0}
+.opening{position:absolute;inset:0;pointer-events:none}
+
+/* 봉투에서 카드가 올라온다 */
+.revealing .card-rise{animation:card-rise 2100ms cubic-bezier(.42,.05,.3,1) 1370ms both,card-appear 1ms linear 1370ms both}
+.revealing .card-foot{animation:rise-in 430ms cubic-bezier(.23,1,.32,1) 3000ms both}
+@keyframes card-appear{from{visibility:hidden}to{visibility:visible}}
+/* 이미 열어본 카드는 걷기 없이 숨만 쉰다 */
+.screen:not(.revealing) .card-art .who{animation:card-breathe 3000ms ease-in-out infinite}
+.screen:not(.revealing) .card-art .wb{animation-delay:-1400ms}
+.screen:not(.revealing) .card-art .hand{animation:none}
+@media (prefers-reduced-motion:reduce){.opening{display:none}}
+
+/* 가게 정보 팝업 */
+.place-info{width:min(342px,calc(100vw - 40px));max-height:calc(100svh - 40px);margin:auto;padding:28px 24px 24px;overflow:auto;border:4px solid #1c1a14;border-radius:18px;background:#fffbeb;color:#1c1a14}
+.place-info::backdrop{background:rgb(28 26 20/.5)}
+.place-info[open]{animation:info-in 260ms cubic-bezier(.23,1,.32,1)}
+.place-info dt{color:#5f5a48}
+.place-info dd{font-weight:700}
+.wipe-in{animation:info-in 260ms cubic-bezier(.23,1,.32,1)}
+@keyframes info-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

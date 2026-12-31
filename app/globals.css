@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #ffe691;
+  --color-yolk: #ffd43b;
+  --color-paper: #fff8e1;
+  --color-ink: #1c1a14;
+  --color-red: #d42a12;
+  --color-orange: #ff9440;
+  --color-soft: #6f6433;
+  --font-sans: "Pretendard Variable", Pretendard, sans-serif;
+  --font-title: "Bagel Fat One", sans-serif;
+}
+
+html {
+  color-scheme: only light;
+  background: var(--color-ground);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+:is(input, textarea, select, button, a):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  z-index: 1;
+}
+:is(input, textarea)::placeholder {
+  color: #7d724a;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 1;
+}
+
+@layer components {
+  .screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 430px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 26px 24px max(32px, env(safe-area-inset-bottom));
+    overflow-x: clip;
+  }
+  .logo {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 24px;
+  }
+  .title {
+    font-family: var(--font-title);
+    font-weight: 400;
+  }
+  .label {
+    font-weight: 900;
+    font-size: 17px;
+    line-height: 20px;
+    box-shadow: inset 0 -8px var(--color-yolk);
+  }
+  .hint {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-soft);
+  }
+  .hint[data-alert="true"] {
+    font-weight: 700;
+    color: #b3230f;
+  }
+  .field {
+    width: 100%;
+    border-radius: 8px;
+    background: var(--color-paper);
+    padding: 0 16px;
+    font-size: 17px;
+  }
+  .button {
+    height: 54px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 54px;
+    text-align: center;
+    background: var(--color-ink);
+    color: var(--color-ground);
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .button.quiet {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .button.small {
+    height: 48px;
+    line-height: 48px;
+    font-size: 17px;
+  }
+  .chip {
+    flex: none;
+    height: 28px;
+    padding: 0 11px;
+    border: 2px solid var(--color-ink);
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+  .wipe {
+    animation: wipe 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .rise-in {
+    animation: rise-in var(--time, 620ms) cubic-bezier(0.23, 1, 0.32, 1) var(--wait, 0ms) both;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw var(--time) cubic-bezier(0.65, 0, 0.35, 1) var(--wait) both;
+  }
+  .reel {
+    display: flex;
+    height: 72px;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0 calc(50% - 56px);
+  }
+  .reel::-webkit-scrollbar {
+    display: none;
+  }
+  .reel button {
+    flex: 0 0 112px;
+    scroll-snap-align: center;
+    font-weight: 800;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+@keyframes wipe {
+  from { clip-path: inset(-20px 110% -20px -20px); }
+  to { clip-path: inset(-20px); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+/* 투표함. 화면이 길면 그림과 제목이 같이 커진다 */
+.stage {
+  --more: max(0px, 100svh - 700px);
+  margin: auto 0;
+  padding: 36px 0 24px;
+}
+.stage .ballot {
+  width: min(66vw, 207px + var(--more) * 0.48, 290px);
+}
+.stage .title {
+  margin-top: calc(24px + var(--more) * 0.06);
+  font-size: min(38px + var(--more) * 0.06, 48px);
+  line-height: 1.2;
+}
+.ballot {
+  position: relative;
+  aspect-ratio: 240 / 205;
+  margin: 0 auto;
+}
+/* 혼자 가운데 있다가, 글자가 나올 자리만큼 올라간다 */
+.ballot.making-room {
+  will-change: transform;
+  animation: make-room 560ms cubic-bezier(0.45, 0, 0.2, 1) var(--wait) both;
+}
+@keyframes make-room {
+  from { transform: translateY(calc(53px + var(--more) * 0.06)); }
+  to { transform: none; }
+}
+.ballot-shadow {
+  position: absolute;
+  left: 3.3%;
+  right: 3.3%;
+  top: 89.7%;
+  height: 8.8%;
+  border-radius: 50%;
+  background: #ebcb62;
+}
+.ballot-shadow.landing {
+  animation: box-shadow-in 420ms ease-in both;
+}
+.ballot-move {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 92%;
+}
+.ballot-move.nodding {
+  will-change: transform;
+  animation: box-nod 5200ms ease-in-out 2200ms infinite;
+}
+.ballot-move.landing {
+  will-change: transform;
+  animation: box-land 900ms ease-out both;
+}
+.ballot-move.squishing {
+  animation: box-squish 456ms ease-out 1680ms;
+}
+/* 쪽지는 투표함 구멍보다 위에서만 보인다 */
+.ballot-slip {
+  position: absolute;
+  inset: -70.73% 0 auto;
+  height: 85.37%;
+  overflow: hidden;
+}
+.slip-drop {
+  height: 100%;
+  animation: slip-drop 504ms cubic-bezier(0.5, 0, 0.6, 1) 1200ms both;
+}
+.slip-pop {
+  transform-origin: 50% 63%;
+  animation: slip-pop 456ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both;
+}
+/* 다 모였을 때 터지는 종이 조각 */
+.bit {
+  position: absolute;
+  left: calc(50% - 5px);
+  top: 12%;
+  width: 10px;
+  height: 17px;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 2px;
+  opacity: 0;
+  animation: bit 1900ms linear var(--wait) both;
+}
+@keyframes bit {
+  0% { opacity: 0; transform: scale(0.2); animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+  3% { opacity: 1; }
+  34% { opacity: 1; transform: translate(var(--x), var(--up)) rotate(var(--turn)); animation-timing-function: cubic-bezier(0.45, 0.05, 0.75, 0.6); }
+  74% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), 240px) rotate(calc(var(--turn) * 3)); }
+}
+.box-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: box-blink 4600ms linear 1800ms infinite;
+}
+@keyframes box-blink {
+  0%, 94%, 100% { transform: none; }
+  96%, 97.5% { transform: scaleY(0.2); }
+}
+/* 위에서 떨어져 통 하고 앉는다 */
+@keyframes box-land {
+  0% { transform: translateY(-70svh) rotate(-7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  46% { transform: none; }
+  55% { transform: scale(1.1, 0.84); }
+  70% { transform: translateY(-15px) scale(0.97, 1.05) rotate(2deg); }
+  84% { transform: scale(1.03, 0.95); }
+  100% { transform: none; }
+}
+@keyframes box-shadow-in {
+  0% { opacity: 0; transform: scaleX(0.3); }
+  100% { opacity: 1; transform: none; }
+}
+/* 그 뒤로는 가끔 까딱인다 */
+@keyframes box-nod {
+  0%, 78%, 100% { transform: none; }
+  82% { transform: scale(1.03, 0.95); }
+  86% { transform: translateY(-9px) rotate(-3deg); }
+  90% { transform: scale(1.02, 0.97); }
+  93% { transform: translateY(-5px) rotate(3deg); }
+  97% { transform: scale(1.01, 0.98); }
+}
+@keyframes slip-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes slip-drop {
+  0% { transform: none; }
+  25% { transform: translateY(-8%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes box-squish {
+  0%, 100% { transform: none; }
+  35% { transform: scale(1.05, 0.92); }
+  70% { transform: scale(0.985, 1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ballot-slip {
+    display: none;
+  }
+}
