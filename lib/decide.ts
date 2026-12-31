@@ -143,6 +143,7 @@ const cheapest = (p: Place) => {
   const all = p.prices.filter((x) => !NOT_MEAL.test(x.item ?? "") && x.won >= 6000).map((x) => x.won);
   return all.length ? Math.min(...all) : null;
 };
+const squeeze = (s: string) => s.replace(/\s/g, "");
 /** 가격이 확인된 메뉴 먼저, 이어서 이름만 아는 메뉴. 문장에서 잘려 어색한 이름은 쓰지 않는다. */
 function dishes(p: Place, cuts: Cut[], limit: number) {
   const ok = p.prices.filter((x) => {
@@ -157,7 +158,7 @@ function dishes(p: Place, cuts: Cut[], limit: number) {
     .map((x) => ({ item: x.item!.trim(), price: `${x.won.toLocaleString("en-US")}원` }))
     .filter((x) => !names.has(x.item) && names.add(x.item));
   const only = (p.dishes ?? [])
-    .filter((d) => !cuts.some((c) => d.includes(c.name)) && !priced.some((x) => x.item.includes(d) || d.includes(x.item)))
+    .filter((d) => !cuts.some((c) => d.includes(c.name)) && !priced.some((x) => squeeze(x.item).includes(squeeze(d)) || squeeze(d).includes(squeeze(x.item))))
     .map((item) => ({ item, price: "" }));
   return [...priced, ...only].slice(0, 4);
 }
@@ -176,7 +177,7 @@ export function wordsAbout(note: string) {
       (x) =>
         x.length >= 14 && x.length <= 90 && /[다요]\.$/.test(x) && /^[가-힣A-Za-z0-9]/.test(x) &&
         !/^(은|는|이|가|을|를|의|와|과|도|에|요|로|으로|에서|등|등이)\s/.test(x) &&
-        !/알려\s?주|확인|추려|원하시|휴무|영업|\d{1,2}:\d{2}|\d시|평점|리뷰|주소|번출구|\d번 출구|원이|\d원|\||\?|추천(해요|할게요|합니다)\.$|네이버|구글|자료|식신|등록된|언급|목록|비교해|동선도/.test(x),
+        !/알려\s?주|확인|추려|원하시|휴무|영업|\d{1,2}:\d{2}|\d시|평점|리뷰|주소|번출구|\d번 출구|원이|\d원|\||\?|추천(해요|할게요|합니다)\.$|네이버|구글|자료|식신|등록된|언급|목록|비교해|동선도|[★☆]/.test(x),
     ) ?? ""
   );
 }

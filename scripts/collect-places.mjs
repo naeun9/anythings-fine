@@ -170,7 +170,7 @@ export function dishesIn(text, name, cafe) {
     let d = (m[1] ?? m[2]).trim();
     const [head, tail] = d.split(" ");
     if (tail && !FLAVOR.test(head)) d = tail;
-    if (d.length < 2 || name.includes(d) || /^(한우|갈비|안심|등심|튀김|조림|카츠|정식|난|파이|문어|커리|한상|한우|타르트바|식빵|단품)$/.test(d)) continue;
+    if (d.length < 2 || name.includes(d) || /^(한우|갈비|안심|등심|튀김|조림|카츠|정식|난|파이|문어|커리|한상|한우|타르트바|식빵|단품|가정식|베이커리|원국밥)$/.test(d) || /점(?:순대|곱창)$|(?<!갈릭|버터|플레인)난$/.test(d)) continue;
     out.set(d, (out.get(d) ?? 0) + 1);
   }
   return out;
@@ -233,8 +233,9 @@ export function build(results) {
   })).sort((a, b) => a.region.localeCompare(b.region) || b.aiCount - a.aiCount || a.name.localeCompare(b.name, "ko"));
 }
 // 여러 번 나온 메뉴부터 5개. "파스타"와 "봉골레 파스타"가 같이 있으면 자세한 쪽만 남긴다.
-const topDishes = (dishes) => [...dishes].filter(([d]) => ![...dishes.keys()].some((o) => o !== d && o.includes(d)))
+const topDishes = (dishes) => [...dishes].filter(([d], i, all) => !all.some(([o], j) => j !== i && (squeeze(o) === squeeze(d) ? j < i : squeeze(o).includes(squeeze(d)))))
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko")).slice(0, 5).map(([d]) => d);
+const squeeze = (d) => d.replace(/\s/g, "");
 const norm = (n) => n.replace(/\([^)]*\)|\s/g, "").toLowerCase();
 
 async function main() {
