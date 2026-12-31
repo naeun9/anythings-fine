@@ -31,6 +31,23 @@ const opened = {
   },
 };
 
+// 이 기기에서 결과를 알렸거나, 알림 링크(/done)로 들어왔으면 이미 다들 아는 것으로 본다.
+const told = {
+  has: (id: string) => {
+    if (window.location.pathname.endsWith("/done")) return true;
+    try {
+      return localStorage.getItem(`told:${id}`) === "1";
+    } catch {
+      return false;
+    }
+  },
+  add: (id: string) => {
+    try {
+      localStorage.setItem(`told:${id}`, "1");
+    } catch {}
+  },
+};
+
 /** 봉투를 열고 확정 카드를 본다. 한 번 연 사람은 바로 카드를 본다. */
 export function Outcome({ room, update }: { room: Settled; update: (room: Room) => void }) {
   const [phase, setPhase] = useState<"sealed" | "opening" | "open">(() => (opened.has(room.id) ? "open" : "sealed"));
@@ -84,6 +101,7 @@ function Card({ room, update, animate }: { room: Settled; update: (room: Room) =
   const art = useRef<HTMLDivElement>(null);
   const [hostKey] = useState(() => myHostKey(room.id));
   const [info, setInfo] = useState<Part | null>(null);
+  const [known, setKnown] = useState(() => told.has(room.id));
   const lines = frontLines(result, room.people);
 
   useEffect(() => {
@@ -140,7 +158,7 @@ function Card({ room, update, animate }: { room: Settled; update: (room: Room) =
       </Stage>
       <div className="card-foot absolute inset-x-6 bottom-11 flex gap-2">
         <Link href="/new" className="button quiet w-[118px] text-[17px]!">{hostKey ? "새 방 만들기" : "나도 만들기"}</Link>
-        <ShareButton id={room.id} title={title} text="공유하기" className="button flex-1" />
+        <ShareButton id={room.id} done title={`${room.name} · 약속 정해졌다!`} text={known ? "공유하기" : "다 정해졌다고 알리기"} onShared={() => { told.add(room.id); setKnown(true); }} className="button flex-1 text-[min(19px,4.7vw)]! whitespace-nowrap" />
       </div>
       <p className="card-foot absolute inset-x-0 bottom-[14px] text-center text-sm leading-5">
         출처 <a href={source ? `https://www.genrank.com/ko-kr/q/${source}` : "https://www.genrank.com/ko-kr"} target="_blank" rel="noopener">GenRank.com</a>
